@@ -31,10 +31,25 @@ Requires an authenticated [`gh`](https://cli.github.com/) and [`jq`](https://jql
 See [`SKILL.md`](./SKILL.md) for the full skill definition: arguments, options/env
 vars, output format, exit codes, and behaviour notes.
 
-## Install as a Claude Code skill
+## Install
 
-Symlink this repo into your skills directory:
+Install it with the [`skills` CLI](https://github.com/vercel-labs/skills), which pulls
+this repo's `SKILL.md` + `watch.sh` straight into your agent's skills directory:
 
 ```bash
-ln -s "$PWD" ~/.skills/.agents/skills/ci-watch
+# into the current project (interactive — choose agent + scope when prompted)
+npx skills add codesoda/ci-watch
+
+# …or globally, targeting Claude Code, non-interactively
+npx skills add codesoda/ci-watch --agent claude-code --global --yes
+```
+
+If `npx` runs a stale cached build, pin the latest: `npx skills@latest add codesoda/ci-watch`.
+
+Prefer to wire it up by hand (or hack on a local checkout)? Clone and symlink it into
+your skills directory instead:
+
+```bash
+git clone git@github.com:codesoda/ci-watch.git ~/projects/ci-watch
+ln -s ~/projects/ci-watch ~/.skills/.agents/skills/ci-watch
 ```
